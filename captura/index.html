@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A5F">
+<title>Toma de tiempos en piso</title>
+<style>
+:root{color-scheme:light;--bg:#F4F1EA;--card:#fff;--ink:#1F2933;--mut:#6B7380;--line:#DDD8CB;--acc:#1F3A5F;--acc2:#E6ECF4;--ok:#1A7F37;--okbg:#E4F4E8;--wa:#9A6700;--wabg:#FFF2D0;--er:#B3261E;--erbg:#FBE4E1;--btn:#EFEAE0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:0 max(14px,env(safe-area-inset-right)) 90px max(14px,env(safe-area-inset-left))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) 0 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1;min-width:0}
+.sub{color:var(--mut);font-size:13px}
+.chip{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800;background:var(--okbg);color:var(--ok);white-space:nowrap}
+.chip.w{background:var(--wabg);color:var(--wa)}.chip.e{background:var(--erbg);color:var(--er)}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;width:100%}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mut);margin:10px 0}
+.b{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:12px;padding:12px 16px;cursor:pointer;min-height:46px}
+.b.pri{background:var(--acc);border-color:var(--acc);color:#fff}.b.stop{background:var(--er);border-color:var(--er);color:#fff}
+.b.sm{padding:8px 12px;min-height:38px;font-size:14px}.b.blk{display:block;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.login{max-width:420px;margin:40px auto 0}
+.tabs{display:flex;gap:6px;margin:12px 0 4px;overflow-x:auto}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tar{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.tar b{font-size:17px}.tar .m{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tar .fl{display:flex;gap:10px;align-items:center}.tar img{width:54px;height:54px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;flex:0 0 auto}
+.bar{height:7px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.tar.ok .bar i{background:var(--ok)}.tar.ok{border-color:var(--ok)}
+h2{font-size:19px;margin:0}
+.est{margin:16px 0 4px;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+/* encabezado de la tarea: foto + titulo */
+.cab{display:flex;gap:12px;align-items:center;margin:12px 0 6px}
+.cab img{width:104px;height:104px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;flex:0 0 auto;cursor:zoom-in}
+/* diagrama de flujo */
+.flu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.flu .t{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.fila{display:flex;align-items:center;flex-wrap:wrap;gap:4px 2px;margin:5px 0}
+.fila .et{flex:0 0 100%;font-size:11px;font-weight:700;color:var(--mut)}
+.nd{border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 9px;font-size:12.5px;font-weight:700;line-height:1.15;text-align:center;position:relative}
+.nd.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.nd.cur{border-color:var(--er);background:var(--erbg);color:var(--er);animation:parp 1s ease-in-out infinite}
+.nd small{display:block;font-size:10.5px;font-weight:800}
+.fl2{color:var(--mut);font-weight:800;padding:0 1px}
+@keyframes parp{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.55);opacity:1}50%{box-shadow:0 0 0 7px rgba(179,38,30,0);opacity:.55}}
+.punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--er);margin-right:6px;animation:parp 1s ease-in-out infinite;vertical-align:middle}
+/* datos de la medicion */
+.dat{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.dat .full{grid-column:1/-1}
+.dat label{margin:6px 0}
+/* comparativa con Dynamics */
+details.dyn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--acc)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
+.tres div{background:var(--bg);border-radius:10px;padding:8px 4px}.tres b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.tres span{font-size:11px;color:var(--mut);font-weight:700}
+/* operaciones */
+.op{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.op.ok{border-color:var(--ok)}.op.run{border-color:var(--er);animation:parp 1s ease-in-out infinite}
+.ot{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ot .ph{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;flex:0 0 auto;cursor:zoom-in;margin-right:10px}
+.on{font-weight:800;font-size:16px}
+.nota{color:var(--mut);font-size:13px;margin:3px 0 0}
+.est4{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:8px;font-variant-numeric:tabular-nums}.est4 b{color:var(--ink)}
+.graf{width:100%;height:58px;display:block;margin-top:4px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.mu{border:1px solid var(--line);background:var(--btn);border-radius:9px;padding:6px 10px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mu.vacio{color:var(--mut);background:transparent;border-style:dashed}.mu.pen{border-style:dashed;border-color:var(--wa);background:var(--wabg)}
+.mu.inc{text-decoration:line-through;color:var(--er);background:var(--erbg);border-color:var(--er)}
+.acc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aviso{background:var(--acc2);border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}.aviso.er{background:var(--erbg);color:var(--er)}.aviso.w{background:var(--wabg);color:var(--wa)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:flex;gap:8px}
+.nav .b{flex:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#1F2933;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;z-index:60;display:none;max-width:90vw;text-align:center}
+/* cronometro a pantalla completa */
+.pc{position:fixed;inset:0;z-index:40;background:#14202e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+.pc .n{font-size:15px;opacity:.85}.pc .o{font-size:21px;font-weight:800;max-width:560px}
+.pc .big{font-size:84px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.pc .st{font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
+.pc .b.stop{font-size:24px;padding:22px 38px;border-radius:18px;min-width:280px}
+.pc .b.sm{background:transparent;color:#fff;border-color:#ffffff66}
+/* hoja de acciones y ampliar foto */
+.sh{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.sh>div{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.sh p{margin:0 0 4px}
+.zoom{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:14px}.zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:10px}
+.dosc{display:grid;grid-template-columns:1fr;gap:0 14px;align-items:start}
+@media(min-width:760px){.dosc{grid-template-columns:1fr 1fr}}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0 8px}
+.rd .t{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.rd table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rd th{text-align:right;font-size:11px;color:var(--mut);padding:2px 4px;font-weight:700}.rd th:first-child{text-align:left}
+.rd td{padding:5px 4px;border-top:1px solid var(--line);text-align:right}.rd td:first-child{text-align:left;font-weight:700}
+.rd tr.cur td{background:var(--erbg);color:var(--er)}.rd tr.cur td:first-child::before{content:'● ';animation:parp 1s ease-in-out infinite}
+.rd tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.dm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 12px;margin:8px 0}
+.dm .l{font-size:12px;font-weight:700;color:var(--mut)}
+.dm .g{display:flex;align-items:center;gap:6px}
+.dm button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--btn);font:inherit;font-size:20px;font-weight:800;color:var(--ink);cursor:pointer}
+.dm button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dm b{min-width:26px;text-align:center;font-size:20px}
+.dm select{width:auto;max-width:230px;padding:8px}
+.dm.falta{border-color:var(--er)}
+.lp{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(360px,90vw);font-size:16px;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:10px;background:#ffffff14}
+.lp.inc{text-decoration:line-through;opacity:.6}.lp .b.sm{background:#B3261E;border-color:#B3261E;color:#fff;min-height:30px;padding:4px 10px;font-size:12px}
+.pc .b.vta{font-size:26px;padding:26px 40px;border-radius:20px;min-width:300px;background:#2F8F5B;border-color:#2F8F5B;color:#fff}
+.pc .tot{font-size:15px;opacity:.8;font-variant-numeric:tabular-nums}
+.avg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 8px}
+.avg div:not(.bar){display:flex;flex-direction:column;line-height:1.1}.avg b{font-size:24px;font-variant-numeric:tabular-nums}.avg span{font-size:11px;color:var(--mut);font-weight:700}
+.nd .pg{display:block;height:4px;background:var(--line);border-radius:3px;margin-top:4px;overflow:hidden}.nd .pg u{display:block;height:100%;background:var(--acc);text-decoration:none}
+.nd.ok .pg u{background:var(--ok)}.nd.cur .pg u{background:var(--er)}
+.nd small.dn{color:var(--mut);font-weight:700}
+.rd tr.cur td:first-child::before{content:'● ';animation:parp2 1s ease-in-out infinite}
+@keyframes parp2{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<script>
+(function () {
+  'use strict';
+  var MIN = 10, K = 'nube-sesion-v1', KC = 'nube-cola-v1', KD = 'nube-datos-v1', KM = 'nube-medicion-v1', KA = 'nube-ayuda-v1';
+  var APP = document.getElementById('app'), TOAST = document.getElementById('toast');
+  function lee(k, d) { try { var j = localStorage.getItem(k); return j ? JSON.parse(j) : d; } catch (e) { return d; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function f2(n) { return Number(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function f1(n) { return Number(n).toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  var HASH = (location.hash || '').replace(/^#/, '').trim();
+  if (HASH.length >= 24) {
+    var viejo = lee(K, null);
+    try { if (!viejo || viejo.t !== HASH) { localStorage.removeItem(KD); localStorage.removeItem(KC); } localStorage.setItem(K, JSON.stringify({ t: HASH, u: (viejo && viejo.t === HASH) ? viejo.u : '' })); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+  var ses = lee(K, null), cola = lee(KC, []), D = lee(KD, null), med = lee(KM, {}), V = { tab: 'hoy', tarea: null }, corr = null, usuarios = null, sinRed = false, errLogin = '', camOp = null, hoja = null, zoom = '';
+  function guarda(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function toast(t) { TOAST.textContent = t; TOAST.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { TOAST.style.display = 'none'; }, 3200); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  var DBU = 'https://tiempos-linea-italia-default-rtdb.firebaseio.com', AY = lee(KA, {});
+  function sk(s) { return String(s).replace(/[.#$\[\]\/]/g, '_'); }
+  function z2(n) { return ('0' + n).slice(-2); }
+  function ahora() { var d = new Date(); return d.getFullYear() + '-' + z2(d.getMonth() + 1) + '-' + z2(d.getDate()) + 'T' + z2(d.getHours()) + ':' + z2(d.getMinutes()) + ':' + z2(d.getSeconds()); }
+  function fb(met, ruta, cuerpo) {
+    var ctl = new AbortController(), h = setTimeout(function () { ctl.abort(); }, 20000);
+    return fetch(DBU + ruta + '.json', { method: met, headers: { 'Content-Type': 'application/json' }, body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo), signal: ctl.signal }).then(function (r) {
+      clearTimeout(h); return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} return { st: r.status, j: j }; });
+    });
+  }
+  function resp(r) { return { ok: r.st === 200, st: r.st === 200 ? 200 : (r.st >= 500 ? 500 : 400), j: r.j || {} }; }
+  function cargaAyuda() {
+    var nombres = {}; ((D && D.tareas) || []).forEach(function (t) { if (t.foto) nombres[t.foto] = 1; (t.ops || []).forEach(function (o) { if (o.foto) nombres[o.foto] = 1; }); });
+    var falta = Object.keys(nombres).filter(function (n) { return !AY[n]; });
+    if (!falta.length) return;
+    Promise.all(falta.map(function (n) { return fb('GET', '/ayuda/' + sk(n)).then(function (r) { if (r.st === 200 && typeof r.j === 'string') AY[n] = r.j; }).catch(function () {}); })).then(function () { guarda(KA, AY); pinta(); });
+  }
+  function api(ruta, c) {
+    var T = ses && ses.t; if (!T) return Promise.resolve({ ok: false, st: 403, j: {} });
+    if (ruta.indexOf('/__piso/tareas') === 0) {
+      return Promise.all([fb('GET', '/plan/' + T), fb('GET', '/cap/' + T)]).then(function (rs) {
+        var p = rs[0], cp = rs[1]; if (p.st >= 500 || cp.st >= 500) throw new Error('red');
+        if (p.st !== 200 || !p.j || !p.j.tareas) return { ok: false, st: 403, j: {} };
+        var pl = p.j, est = pl.estado || {}, cuenta = {}, vals = {}, mias = {}, o;
+        Object.keys(est.cuenta || {}).forEach(function (k) { cuenta[k] = est.cuenta[k]; });
+        Object.keys(est.vals || {}).forEach(function (k) { vals[k] = (est.vals[k] || []).slice(); });
+        var tareas = (pl.tareas || []).map(function (t) { t.ops = t.ops || []; t.ops.forEach(function (op) { op.ya = op.ya || 0; }); return t; });
+        var own = cp.j || {};
+        Object.keys(own).forEach(function (id) {
+          var x = own[id]; if (!x || x.anulada) return; var kk = sk(x.modeloId + '|' + x.opId);
+          if (!x.inc) { cuenta[kk] = (cuenta[kk] || 0) + 1; (vals[kk] = vals[kk] || []).push(x.s); }
+          (mias[kk] = mias[kk] || []).push({ id: id, cid: id, s: x.s, ts: x.ts, inc: x.inc || '' });
+        });
+        // las claves de cuenta/vals/mias usan el mismo formato que la pagina: modeloId|opId con los caracteres especiales cambiados
+        var cuenta2 = {}, vals2 = {}, mias2 = {};
+        function orig(k) { return k; }
+        Object.keys(cuenta).forEach(function (k) { cuenta2[k] = cuenta[k]; }); Object.keys(vals).forEach(function (k) { vals2[k] = vals[k]; }); Object.keys(mias).forEach(function (k) { mias2[k] = mias[k]; });
+        var d = new Date();
+        return { ok: true, st: 200, j: { usuario: pl.u, publicado: pl.publicado, hoy: d.getFullYear() + '-' + z2(d.getMonth() + 1) + '-' + z2(d.getDate()), min: pl.min || 10, tareas: tareas, cuenta: cuenta2, mias: mias2, vals: vals2 } };
+      });
+    }
+    if (ruta === '/__piso/captura') {
+      var id = c.cid; if (!id) return Promise.resolve({ ok: false, st: 400, j: {} });
+      var cap = { s: c.s, ts: ahora(), u: ses.u || '', modeloId: c.modeloId, opId: c.opId, modelo: c.modelo || '', centro: c.centro || '', dia: c.dia || '', opNombre: c.opNombre || '', estacion: c.estacion || '', ordenOP: c.ordenOP || '', personas: c.personas || 0, turno: c.turno || '', inc: c.inc || '', cid: id };
+      return fb('PUT', '/cap/' + T + '/' + id, cap).then(resp);
+    }
+    if (ruta === '/__piso/incidencia') return fb('PATCH', '/cap/' + T + '/' + c.id, { inc: c.motivo || '' }).then(resp);
+    if (ruta === '/__piso/anular') return fb('PATCH', '/cap/' + T + '/' + c.id, { anulada: true }).then(resp);
+    if (ruta === '/__piso/foto') return fb('PUT', '/fotos/' + T + '/' + (c.cid || uid()), { datos: c.datos, modeloId: c.modeloId, opId: c.opId }).then(resp);
+    return Promise.resolve({ ok: false, st: 404, j: {} });
+  }
+  /* ---------- datos ---------- */
+  function k(t, o) { return sk(t.modeloId + '|' + o.id); }
+  function pendLocal(kk) { return cola.filter(function (x) { return x.tipo === 'captura' && x.kk === kk; }); }
+  function total(t, o) { var kk = k(t, o); return (o.ya || 0) + ((D && D.cuenta && D.cuenta[kk]) || 0) + pendLocal(kk).filter(function (x) { return !x.datos.inc; }).length; }
+  function obligatorias(t) { return t.ops.filter(function (o) { return !o.opc; }); }
+  function hechas(t) { return obligatorias(t).filter(function (o) { return total(t, o) >= MIN; }).length; }
+  function completa(t) { return hechas(t) >= obligatorias(t).length; }
+  function valsOp(t, o) { var kk = k(t, o); return ((D && D.vals && D.vals[kk]) || []).concat(pendLocal(kk).filter(function (x) { return !x.datos.inc; }).map(function (x) { return x.datos.s; })); }
+  function stats(v) {
+    var n = v.length; if (!n) return null;
+    var m = v.reduce(function (s, a) { return s + a; }, 0) / n, sd = Math.sqrt(v.reduce(function (s, a) { return s + (a - m) * (a - m); }, 0) / n);
+    return { n: n, m: m, sd: sd, cv: m ? sd / m : 0, min: Math.min.apply(null, v), max: Math.max.apply(null, v) };
+  }
+  function sem(st) {
+    if (!st || st.n < 3) return '<span class="chip w">Faltan datos</span>';
+    return st.cv <= 0.15 ? '<span class="chip">Estable · CV ' + Math.round(st.cv * 100) + ' %</span>' : st.cv <= 0.25 ? '<span class="chip w">Aceptable · CV ' + Math.round(st.cv * 100) + ' %</span>' : '<span class="chip e">Muy variable · CV ' + Math.round(st.cv * 100) + ' %</span>';
+  }
+  function grafica(v, st) {
+    if (!v.length) return '';
+    var W = 300, H = 56, n = Math.max(v.length, 10), mx = Math.max.apply(null, v.concat([st.m * 1.4])) * 1.05, bw = W / n, y = function (x) { return H - x / mx * H; };
+    var s = '<svg class="graf" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-label="Gráfica de las muestras">';
+    s += '<rect x="0" y="' + y(st.m * 1.25) + '" width="' + W + '" height="' + (y(st.m * 0.75) - y(st.m * 1.25)) + '" fill="#1A7F37" opacity=".13"/>';
+    v.forEach(function (a, i) { var fuera = Math.abs(a - st.m) / st.m > 0.25; s += '<rect x="' + (i * bw + 2) + '" y="' + y(a) + '" width="' + (bw - 4) + '" height="' + (H - y(a)) + '" rx="2" fill="' + (fuera ? '#B3261E' : '#1F3A5F') + '"/>'; });
+    s += '<line x1="0" x2="' + W + '" y1="' + y(st.m) + '" y2="' + y(st.m) + '" stroke="#9A6700" stroke-width="1.5" stroke-dasharray="4 3"/></svg>';
+    return s;
+  }
+  /* ---------- envío (con cola si no hay red) ---------- */
+  var enviando = false;
+  function enviarCola() {
+    if (enviando || !cola.length || !ses) return Promise.resolve();
+    enviando = true;
+    function sig() {
+      if (!cola.length) { enviando = false; sinRed = false; return refrescar(true); }
+      var x = cola[0], cuerpo = Object.assign({}, x.datos, { u: ses.u, p: ses.p });
+      return api(x.tipo === 'foto' ? '/__piso/foto' : '/__piso/captura', cuerpo).then(function (r) {
+        if (r.ok || r.st === 400) { cola.shift(); guarda(KC, cola); return sig(); }
+        if (r.st === 403) { enviando = false; errLogin = 'Este enlace ya no es válido. Pide el nuevo a Ingeniería.'; salir(true); return; }
+        enviando = false; sinRed = true; pinta();
+      }).catch(function () { enviando = false; sinRed = true; pinta(); });
+    }
+    return sig();
+  }
+  function agrega(item) { cola.push(item); guarda(KC, cola); pinta(); enviarCola(); }
+  function refrescar(silencio) {
+    if (!ses) return Promise.resolve();
+    return api('/__piso/tareas?u=' + encodeURIComponent(ses.u) + '&p=' + encodeURIComponent(ses.p)).then(function (r) {
+      if (r.ok) { D = r.j; ses.u = D.usuario || ses.u; guarda(K, ses); guarda(KD, D); sinRed = false; cargaAyuda(); }
+      else if (r.st === 403) { errLogin = 'Este enlace ya no es válido. Pide el nuevo a Ingeniería.'; salir(true); return; }
+    }).catch(function () { sinRed = true; }).then(function () { pinta(); });
+  }
+  function cargaUsuarios() { usuarios = []; pinta(); return Promise.resolve(); }
+  function salir() { ses = null; D = null; V = { tab: 'hoy', tarea: null }; cancelar(true); try { localStorage.removeItem(K); localStorage.removeItem(KD); } catch (e) {} pinta(); cargaUsuarios(); }
+  /* ---------- pantallas ---------- */
+  function pantLogin() {
+    var h = '<div class="login"><h1 style="margin:0 0 4px">Toma de tiempos en piso</h1><div class="sub">Línea Italia · Ingeniería de procesos</div>';
+    if (errLogin) h += '<div class="aviso er">' + esc(errLogin) + '</div>';
+    h += '<div class="aviso w">Para entrar, abre <b>tu enlace personal</b> (el que te mandó Ingeniería por correo) o escanea tu código QR. Tu enlace ya trae tu nombre: no necesitas contraseña.</div>';
+    return h + '</div>';
+  }
+  function hoyIso() { return D && D.hoy; }
+  function listas() {
+    var hoy = hoyIso(), t = (D && D.tareas) || [];
+    return { hoy: t.filter(function (x) { return x.dia === hoy; }), atr: t.filter(function (x) { return x.dia < hoy && !completa(x); }), prox: t.filter(function (x) { return x.dia > hoy; }) };
+  }
+  function fechaBonita(iso) { var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function img(nombre) { return nombre && AY[nombre] ? AY[nombre] : ''; }
+  function tarjeta(t) {
+    var ob = obligatorias(t), hc = hechas(t), pct = ob.length ? Math.round(hc / ob.length * 100) : 100, ok = completa(t);
+    var falt = ob.reduce(function (s, o) { return s + Math.max(0, MIN - total(t, o)); }, 0);
+    return '<button class="card tar ' + (ok ? 'ok' : '') + '" data-abrir="' + esc(t.id) + '"><div class="m"><div class="fl">' + (t.foto ? '<img src="' + img(t.foto) + '" alt="">' : '') + '<div><b>' + esc(t.cod) + '</b> · ' + esc(t.nombre) + '<div class="sub">' + esc(t.centro || t.trabajo) + (V.tab !== 'hoy' ? ' · ' + esc(fechaBonita(t.dia)) : '') + '</div></div></div>' + (ok ? '<span class="chip">Completo</span>' : '<span class="chip w">' + hc + ' de ' + ob.length + ' operaciones</span>') + '</div><div class="bar"><i style="width:' + pct + '%"></i></div>' + (ok ? '' : '<div class="sub" style="margin-top:6px">Faltan ' + falt + ' muestras</div>') + '</button>';
+  }
+  function pantLista() {
+    var L = listas(), n = { hoy: L.hoy.length, atr: L.atr.length, prox: L.prox.length }, lst = V.tab === 'hoy' ? L.hoy : V.tab === 'atr' ? L.atr : L.prox;
+    var h = '<div class="tabs"><button data-tab="hoy" class="' + (V.tab === 'hoy' ? 'on' : '') + '">Hoy (' + n.hoy + ')</button><button data-tab="atr" class="' + (V.tab === 'atr' ? 'on' : '') + '">Atrasadas (' + n.atr + ')</button><button data-tab="prox" class="' + (V.tab === 'prox' ? 'on' : '') + '">Próximos (' + n.prox + ')</button></div>';
+    if (D && D.hoy) h += '<div class="sub" style="margin:6px 0">' + esc(fechaBonita(D.hoy)) + (D.publicado ? ' · plan publicado ' + esc(String(D.publicado).replace('T', ' ').slice(0, 16)) : '') + '</div>';
+    if (!lst.length) h += '<div class="card">' + (V.tab === 'hoy' ? 'No tienes centros asignados para hoy. Si esperabas uno, avisa a Ingeniería.' : V.tab === 'atr' ? 'No tienes nada atrasado.' : 'No hay más asignaciones publicadas.') + '</div>';
+    else h += lst.map(tarjeta).join('');
+    if (V.tab === 'hoy' && n.hoy) h += '<div class="aviso">Antes de medir, confirma con tu supervisor que el modelo corre hoy. Si no corre, avisa a Ingeniería y pasa al siguiente.</div>';
+    return h;
+  }
+  /* ---- diagrama de flujo de la ruta del modelo, con el avance de cada centro ---- */
+  function avanceNodo(t, f) {
+    var tot = (f.tot || 0) * MIN, hecho = (f.med || 0) * MIN;
+    (f.ops || []).forEach(function (o) { var kk = sk(t.modeloId + '|' + o.id), n = (o.ya || 0) + ((D && D.cuenta && D.cuenta[kk]) || 0) + pendLocal(kk).filter(function (x) { return !x.datos.inc; }).length; hecho += Math.min(n, MIN); });
+    return { tot: tot, hecho: hecho, p: tot ? Math.min(1, hecho / tot) : 0 };
+  }
+  function flujoHtml(t) {
+    if (!t.flujo || !t.flujo.length) return '';
+    var filas = { acero: [], madera: [], final: [] }, tit = { acero: 'Lámina', madera: 'Madera', final: 'Ensamble y empaque' }, tot = 0, hecho = 0, mio = null;
+    t.flujo.forEach(function (f) { f.av = avanceNodo(t, f); tot += f.av.tot; hecho += f.av.hecho; if (f.cur) mio = f; (filas[f.ch] || filas.final).push(f); });
+    var pg = tot ? Math.round(hecho / tot * 100) : 0, pm = mio ? Math.round(mio.av.p * 100) : 0;
+    var h = '<div class="flu"><div class="t">Ruta del ' + esc(t.cod) + ' · tú estás en el que parpadea</div>' +
+      '<div class="avg"><div><b>' + pg + ' %</b><span>avance de todo el modelo</span></div>' + (mio ? '<div><b>' + pm + ' %</b><span>tu parte · ' + esc(mio.n) + '</span></div>' : '') + '<div class="bar" style="flex:1;min-width:90px"><i style="width:' + pg + '%"></i></div></div>';
+    ['acero', 'madera', 'final'].forEach(function (c) {
+      if (!filas[c].length) return;
+      h += '<div class="fila"><span class="et">' + tit[c] + (c !== 'final' ? ' ↓ ensamble' : '') + '</span>' + filas[c].map(function (f, i) {
+        var pc = Math.round(f.av.p * 100), listo = f.av.tot > 0 && pc >= 100;
+        return (i ? '<span class="fl2">→</span>' : '') + '<span class="nd ' + (f.cur ? 'cur' : listo ? 'ok' : '') + '">' + esc(f.n) + '<small>' + (f.cur ? '● TÚ · ' : '') + (f.av.tot ? pc + ' %' : 'sin operaciones') + '</small>' + (f.dueno && !f.cur ? '<small class="dn">' + esc(f.dueno) + '</small>' : '') + '<i class="pg"><u style="width:' + pc + '%"></u></i></span>';
+      }).join('') + '</div>';
+    });
+    return h + '</div>';
+  }
+  /* ---- datos de la medicion (simple: personas en el centro, turno, OP) ---- */
+  function datosMed(t) { var d = med[t.id] || (med[t.id] = { op: (t.ordenes && t.ordenes.length === 1) ? t.ordenes[0].op : '', personas: '', turno: '' }); if (d.personas === undefined) d.personas = ''; return d; }
+  function datosHtml(t) {
+    var d = datosMed(t), ords = t.ordenes || [];
+    return '<div class="card dm" id="dm"><div class="g"><span class="l">Personas en el centro</span><button data-pe="-1">−</button><b>' + (d.personas === '' ? '—' : d.personas) + '</b><button data-pe="1">+</button></div>' +
+      '<div class="g"><span class="l">Turno</span>' + ['1', '2', '3'].map(function (x) { return '<button data-tn="' + x + '" class="' + (d.turno === x ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' +
+      (ords.length ? '<select id="d-op" title="Orden de producción"><option value="">OP (opcional)</option>' + ords.map(function (o) { return '<option value="' + esc(o.op) + '"' + (d.op === o.op ? ' selected' : '') + '>OP ' + esc(o.op) + ' · ' + Math.round(o.pend) + ' pend.</option>'; }).join('') + '</select>' : '') + '</div>';
+  }
+  function datosOk(t) { return datosMed(t).personas > 0; }
+  /* ---- ruta Dynamics: todos los centros del flujo con tiempo y costo ---- */
+  function rutaDynHtml(t) {
+    var r = t.rutaDyn;
+    if (!r) return '<div class="rd"><div class="t">Ruta Dynamics</div><div class="sub">Dynamics no tiene órdenes terminadas de este modelo.</div></div>';
+    var mn = function (x) { return x == null ? '—' : f2(x); }, mx = function (x) { return x == null ? '—' : '$' + Number(x).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var tm = 0, tc = 0; r.filas.forEach(function (f) { if (f.min != null) tm += f.min; if (f.costo != null) tc += f.costo; });
+    return '<div class="rd"><div class="t">Ruta Dynamics · por mueble</div><table><thead><tr><th>Centro</th><th>Tiempo (min)</th><th>Costo</th></tr></thead><tbody>' +
+      r.filas.map(function (f) { return '<tr class="' + (f.cur ? 'cur' : '') + '"><td>' + esc(f.n) + '</td><td>' + mn(f.min) + '</td><td>' + mx(f.costo) + '</td></tr>'; }).join('') +
+      '<tr class="tot"><td>Total</td><td>' + f2(tm) + '</td><td>' + mx(tc) + '</td></tr></tbody></table>' +
+      '<div class="sub" style="margin-top:6px">' + (r.n ? r.n + ' órdenes terminadas' : '') + (r.fecha ? ', última ' + esc(String(r.fecha).split('-').reverse().join('/')) : '') + '</div></div>';
+  }
+  /* ---- operaciones ---- */
+  function chips(t, o) {
+    var kk = k(t, o), mias = (D && D.mias && D.mias[kk]) || [], pen = pendLocal(kk), s = '';
+    var miasOk = mias.filter(function (m) { return !m.inc; }).length, ya = (o.ya || 0) + ((D && D.cuenta && D.cuenta[kk]) || 0) - miasOk;
+    if (ya > 0) s += '<span class="mu vacio" title="Muestras de otras personas o anteriores">+' + ya + ' previas</span>';
+    mias.forEach(function (m) { s += '<button class="mu ' + (m.inc ? 'inc' : '') + '" data-chip="' + esc(m.id) + '" data-cs="' + m.s + '" data-ci="' + esc(m.inc || '') + '" title="' + (m.inc ? 'Incidencia: ' + esc(m.inc) : 'Toca para quitar o marcar incidencia') + '">' + f2(m.s) + '</button>'; });
+    pen.forEach(function (m) { s += '<span class="mu pen" title="Aún no se envía">' + f2(m.datos.s) + ' ⏳</span>'; });
+    var vac = Math.max(0, MIN - total(t, o)); for (var i = 0; i < Math.min(vac, 10); i++) s += '<span class="mu vacio">·</span>';
+    return s;
+  }
+  function opHtml(t, o) {
+    var tot = total(t, o), ok = tot >= MIN, run = corr && corr.kk === k(t, o), q = encodeURIComponent(k(t, o)), v = valsOp(t, o), st = stats(v);
+    var tag = o.opc ? '<span class="chip w">Opcional</span>' : ok ? '<span class="chip">Completa</span>' : '<span class="chip w">' + tot + ' de ' + MIN + '</span>';
+    return '<div class="op ' + (ok ? 'ok ' : '') + (run ? 'run' : '') + '"><div class="ot"><div style="display:flex;min-width:0">' + (o.foto ? '<img class="ph" src="' + img(o.foto) + '" data-zoom="' + esc(img(o.foto)) + '" alt="">' : '') + '<div><div class="on">' + esc(o.nombre) + '</div>' + (o.nota ? '<div class="nota">' + esc(o.nota) + '</div>' : '') + '</div></div>' + tag + '</div>' +
+      (st ? '<div class="est4"><span>n <b>' + st.n + '</b></span><span>promedio <b>' + f2(st.m) + ' s</b></span><span>σ <b>' + f2(st.sd) + '</b></span><span>mín–máx <b>' + f1(st.min) + '–' + f1(st.max) + '</b></span><span>' + sem(st) + '</span></div>' + grafica(v, st) : '') +
+      '<div class="ch">' + chips(t, o) + '</div><div class="acc"><button class="b pri" data-iniciar="' + q + '">⏱ Cronometrar</button><button class="b" data-teclear="' + q + '">123 Teclear</button><button class="b" data-foto="' + q + '">📷 Foto</button></div></div>';
+  }
+  function pantTarea() {
+    var t = tareaActual();
+    if (!t) { V.tarea = null; return pantLista(); }
+    var h = '<div class="dosc"><div><div class="cab">' + (t.foto ? '<img src="' + img(t.foto) + '" data-zoom="' + esc(img(t.foto)) + '" alt="Foto del mueble">' : '') + '<div style="min-width:0"><h2>' + esc(t.cod) + ' · ' + esc(t.nombre) + '</h2><div class="sub">' + esc(t.centro || t.trabajo) + ' · ' + esc(fechaBonita(t.dia)) + '</div></div></div>' + flujoHtml(t) + '</div><div>' + rutaDynHtml(t) + '</div></div>' + datosHtml(t) +
+      '<div class="aviso">Cronometra el ciclo completo de cada operación, en segundos, en lote normal y con el operador habitual. Mínimo ' + MIN + ' muestras por operación. Con piezas continuas usa <b>VUELTA</b>: el reloj sigue corriendo y cada vuelta guarda una pieza. Si hubo un paro, falta de material o retrabajo, márcalo como incidencia y repite. Toma una foto de la pieza o del puesto.</div>', ult = null;
+    t.ops.forEach(function (o) { if (o.estacion !== ult) { ult = o.estacion; h += '<div class="est">' + esc(o.estacion || 'Operaciones') + '</div>'; } h += opHtml(t, o); });
+    return h;
+  }
+  function pantCrono() {
+    var r = buscaOp(corr.kk); if (!r) return '';
+    var v = valsOp(r.t, r.o), st = stats(v), laps = corr.laps, n0 = Math.max(0, laps.length - 5);
+    var filas = laps.slice(-5).map(function (l, i) {
+      var dif = st && st.n >= 3 && st.m > 0 ? (l.s - st.m) / st.m : 0, raro = Math.abs(dif) > 0.30 && !l.inc;
+      return '<div class="lp ' + (l.inc ? 'inc' : '') + '"><span>#' + (n0 + i + 1) + '</span><b>' + f2(l.s) + ' s</b><span>' + (l.inc ? 'paro' : raro ? '<button class="b sm" data-paro="' + esc(l.cid) + '">Marcar paro</button>' : (st && st.n >= 3 ? (dif >= 0 ? '+' : '−') + Math.abs(Math.round(dif * 100)) + ' %' : '')) + '</span></div>';
+    }).join('');
+    return '<div class="pc"><div class="n"><span class="punto"></span>Midiendo · ' + esc(r.t.cod) + ' · ' + esc(r.t.centro || r.t.trabajo) + '</div><div class="o">' + esc(r.o.nombre) + '</div><div class="n">Muestra ' + (total(r.t, r.o) + 1) + ' de ' + MIN + (r.o.estacion ? ' · ' + esc(r.o.estacion) : '') + '</div><div class="big" id="cr">0.00</div><div class="tot">Total corriendo <span id="crt">0.0</span> s · ' + laps.length + ' vueltas' + (st ? ' · promedio ' + f2(st.m) + ' s' : '') + '</div>' + filas +
+      '<button class="b vta" data-vuelta="1">⟳ VUELTA · guardar esta pieza</button><div class="sub" style="color:#fff;opacity:.7">El reloj sigue corriendo para la siguiente pieza.</div>' +
+      '<button class="b stop" data-parar="1" style="font-size:18px;padding:14px 26px;min-width:240px">' + (laps.length ? '■ Terminar (no guarda el ciclo en curso)' : '■ Detener y guardar') + '</button><button class="b sm" data-cancelar="1">Cancelar</button></div>';
+  }
+  var MOTIVOS = ['Paro / interrupción', 'Falta de material', 'Retrabajo', 'Cambio de operador'];
+  function pantHoja() {
+    if (!hoja) return '';
+    if (hoja.tipo === 'atipica') return '<div class="sh"><div><p><b>Esta muestra (' + f2(hoja.s) + ' s) se aleja ' + Math.round(Math.abs(hoja.dif) * 100) + ' % del promedio (' + f2(hoja.prom) + ' s).</b><br>¿Qué pasó?</p><button class="b" data-sh="guardar" data-m="">Fue normal, guardarla</button>' + MOTIVOS.map(function (m) { return '<button class="b" data-sh="guardar" data-m="' + esc(m) + '">' + esc(m) + ' (no cuenta)</button>'; }).join('') + '<button class="b sm" data-sh="cerrar">No guardarla</button></div></div>';
+    if (hoja.tipo === 'chip') return '<div class="sh"><div><p><b>Muestra de ' + f2(hoja.s) + ' s</b>' + (hoja.inc ? ' · marcada: ' + esc(hoja.inc) : '') + '</p>' + (hoja.inc ? '<button class="b" data-sh="contar">Volver a contarla</button>' : MOTIVOS.map(function (m) { return '<button class="b" data-sh="marcar" data-m="' + esc(m) + '">Marcar: ' + esc(m) + '</button>'; }).join('')) + '<button class="b" data-sh="quitar" style="color:var(--er)">Quitar muestra</button><button class="b sm" data-sh="cerrar">Cancelar</button></div></div>';
+    return '';
+  }
+  function pinta() {
+    var ae = document.activeElement, aid = ae && ae.id && APP.contains(ae) ? ae.id : null, pos = null; try { pos = aid ? ae.selectionStart : null; } catch (e) {}
+    if (!ses) { APP.innerHTML = '<header><h1>Toma de tiempos en piso</h1></header>' + pantLogin(); return; }
+    var estado = cola.length ? '<span class="chip w">' + cola.length + ' por enviar</span>' : sinRed ? '<span class="chip e">Sin conexión</span>' : '<span class="chip">Todo enviado</span>';
+    var cab = '<header><h1>' + (V.tarea ? '<button class="b sm" data-volver="1">← Volver</button> ' : '') + 'Hola, ' + esc(ses.u) + '</h1>' + estado + '<button class="b sm" data-salir="1">Salir</button></header>';
+    var av = sinRed ? '<div class="aviso w">No hay conexión a internet. Sigue midiendo: lo capturado se guarda en este aparato y se envía solo al volver la conexión.</div>' : '';
+    APP.innerHTML = cab + av + (V.tarea ? pantTarea() : pantLista()) + (V.tarea ? '<div class="nav"><button class="b pri" data-volver="1">Listo, volver a mis centros</button></div>' : '') + (corr ? pantCrono() : '') + pantHoja() + (zoom ? '<div class="zoom" data-zoomx="1"><img src="' + esc(zoom) + '" alt=""></div>' : '');
+    if (aid) { var e2 = document.getElementById(aid); if (e2) { e2.focus(); try { if (pos != null) e2.setSelectionRange(pos, pos); } catch (x) {} } }
+    if (corr) tick();
+  }
+  /* ---------- cronómetro con vueltas (lectura continua) ---------- */
+  function tick() { if (!corr) return; cancelAnimationFrame(corr.raf); var now = performance.now(), el = document.getElementById('cr'), et = document.getElementById('crt'); if (el) el.textContent = f2((now - corr.tLap) / 1000); if (et) et.textContent = f1((now - corr.t0) / 1000); corr.raf = requestAnimationFrame(tick); }
+  function tareaActual() { return ((D && D.tareas) || []).filter(function (x) { return x.id === V.tarea; })[0]; }
+  function buscaOp(kk) { var t = tareaActual(); if (!t) return null; var o = t.ops.filter(function (x) { return k(t, x) === kk; })[0]; return o ? { t: t, o: o } : null; }
+  function exigeDatos() { var t = tareaActual(); if (t && !datosOk(t)) { toast('Primero indica cuántas personas hay en el centro (botones + y −)'); var e = document.getElementById('dm'); if (e) { e.classList.add('falta'); e.scrollIntoView({ block: 'center' }); } return false; } return true; }
+  function iniciar(kk) { if (!exigeDatos()) return; if (corr) cancelar(true); var n = performance.now(); corr = { kk: kk, t0: n, tLap: n, laps: [], raf: 0 }; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); } catch (e) {} pinta(); }
+  function cancelar(sin) { if (corr) { cancelAnimationFrame(corr.raf); corr = null; } if (!sin) pinta(); }
+  function enviaMuestra(kk, s, inc, cid) {
+    var r = buscaOp(kk); if (!r) return; var d = datosMed(r.t), st0 = stats(valsOp(r.t, r.o));
+    agrega({ tipo: 'captura', kk: kk, datos: { cid: cid || uid(), s: Math.round(s * 100) / 100, modeloId: r.t.modeloId, opId: r.o.id, modelo: r.t.cod, centro: r.t.centro || r.t.trabajo, dia: r.t.dia, opNombre: r.o.nombre, estacion: r.o.estacion || '', ordenOP: d.op || '', personas: d.personas || 0, turno: d.turno || '', inc: inc || '' } });
+    if (inc) toast('Guardada como incidencia (no cuenta). Repite la muestra.');
+    else { var st = stats(valsOp(r.t, r.o)); toast('Muestra ' + st.n + ': ' + f2(s) + ' s' + (st0 ? ' · promedio ' + f2(st.m) + ' s (' + (s >= st0.m ? '+' : '−') + Math.abs(Math.round((s - st0.m) / st0.m * 100)) + ' %)' : '') + (total(r.t, r.o) >= MIN ? ' · operación completa' : '')); }
+  }
+  function guardaMuestra(kk, s) {
+    var r = buscaOp(kk); if (!r) return; var st = stats(valsOp(r.t, r.o));
+    if (st && st.n >= 3 && st.m > 0 && Math.abs(s - st.m) / st.m > 0.30) { hoja = { tipo: 'atipica', kk: kk, s: s, prom: st.m, dif: (s - st.m) / st.m }; return pinta(); }
+    enviaMuestra(kk, s, '');
+  }
+  function vuelta() {
+    if (!corr) return; var now = performance.now(), s = (now - corr.tLap) / 1000; if (s < 0.3) return;
+    corr.tLap = now; var cid = uid(); corr.laps.push({ cid: cid, s: s, inc: '' }); enviaMuestra(corr.kk, s, '', cid);
+  }
+  function marcaParo(cid) {
+    var lap = corr && corr.laps.filter(function (l) { return l.cid === cid; })[0], q = cola.filter(function (x) { return x.datos.cid === cid; })[0], motivo = 'Paro / interrupción';
+    if (q) { q.datos.inc = motivo; guarda(KC, cola); if (lap) lap.inc = motivo; pinta(); return toast('Marcada como paro: no cuenta. Sigue con la siguiente pieza.'); }
+    var kk = corr && corr.kk, m = ((D && D.mias && D.mias[kk]) || []).filter(function (x) { return x.cid === cid; })[0];
+    if (!m) return toast('Espera un segundo y vuelve a intentarlo');
+    api('/__piso/incidencia', { u: ses.u, p: ses.p, id: m.id, motivo: motivo }).then(function (r) { if (r.ok) { if (lap) lap.inc = motivo; toast('Marcada como paro: no cuenta'); refrescar(true); } else toast('No se pudo marcar'); }).catch(function () { toast('Sin conexión: inténtalo de nuevo'); });
+  }
+  function parar() {
+    if (!corr) return; var now = performance.now(), kk = corr.kk, nl = corr.laps.length, s = (now - corr.tLap) / 1000; cancelAnimationFrame(corr.raf); corr = null;
+    if (nl === 0 && s > 0.05) guardaMuestra(kk, s); else pinta();
+  }
+  /* ---------- foto ---------- */
+  function reducir(file, cb) {
+    var im = new Image(), url = URL.createObjectURL(file);
+    im.onload = function () { var m = 1100, w = im.width, h = im.height, e = Math.min(1, m / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * e); c.height = Math.round(h * e); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); cb(c.toDataURL('image/jpeg', 0.72)); };
+    im.onerror = function () { toast('No pude leer la foto'); };
+    im.src = url;
+  }
+  document.getElementById('cam').addEventListener('change', function (ev) {
+    var f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f || !camOp) return;
+    var r = buscaOp(camOp); if (!r) return;
+    reducir(f, function (d) { agrega({ tipo: 'foto', kk: camOp, datos: { cid: uid(), datos: d, modeloId: r.t.modeloId, opId: r.o.id, modelo: r.t.cod, centro: r.t.centro || r.t.trabajo } }); toast('Foto guardada'); });
+  });
+  /* ---------- eventos ---------- */
+  function guardaMed() { guarda(KM, med); }
+  document.addEventListener('input', function (ev) {
+    var t = tareaActual(), e = ev.target; if (!t) return; var d = datosMed(t);
+    if (e.id === 'd-op') d.op = e.value; else return;
+    guardaMed();
+  });
+  document.addEventListener('click', function (ev) {
+    var z = ev.target.closest && ev.target.closest('[data-zoom]'); if (z) { zoom = z.dataset.zoom; return pinta(); }
+    if (ev.target.closest && ev.target.closest('[data-zoomx]')) { zoom = ''; return pinta(); }
+    var b = ev.target.closest && ev.target.closest('button'); if (!b) return; var d = b.dataset;
+    if (b.id === 'l-ok') {
+      var u = document.getElementById('l-u').value, p = document.getElementById('l-p').value.trim(); if (!u || !p) { errLogin = 'Elige tu nombre y escribe tu PIN.'; return pinta(); }
+      errLogin = ''; ses = { u: u, p: p }; guarda(K, ses); return refrescar().then(function () { if (ses) enviarCola(); });
+    }
+    if (d.sh) {
+      var h = hoja; hoja = null;
+      if (d.sh === 'cerrar' || !h) return pinta();
+      if (h.tipo === 'atipica' && d.sh === 'guardar') { pinta(); return enviaMuestra(h.kk, h.s, d.m || ''); }
+      if (h.tipo === 'chip') {
+        pinta();
+        if (d.sh === 'quitar') return api('/__piso/anular', { u: ses.u, p: ses.p, id: h.id }).then(function (r) { if (r.ok) { toast('Muestra quitada'); refrescar(); } else toast(r.j && r.j.error || 'No se pudo quitar'); }).catch(function () { toast('Sin conexión: inténtalo de nuevo'); });
+        var motivo = d.sh === 'marcar' ? d.m : '';
+        return api('/__piso/incidencia', { u: ses.u, p: ses.p, id: h.id, motivo: motivo }).then(function (r) { if (r.ok) { toast(motivo ? 'Marcada como incidencia: ya no cuenta' : 'Vuelve a contar'); refrescar(); } else toast(r.j && r.j.error || 'No se pudo marcar'); }).catch(function () { toast('Sin conexión: inténtalo de nuevo'); });
+      }
+      return pinta();
+    }
+    if (d.tab) { V.tab = d.tab; return pinta(); }
+    if (d.abrir) { V.tarea = d.abrir; window.scrollTo(0, 0); return pinta(); }
+    if (d.volver) { cancelar(true); V.tarea = null; refrescar(); window.scrollTo(0, 0); return; }
+    if (d.salir) { if (cola.length && !confirm('Hay ' + cola.length + ' muestras sin enviar en este aparato. Si sales ahora se quedan guardadas, pero solo se envían cuando vuelvas a entrar con tu nombre. ¿Salir?')) return; return salir(); }
+    if (d.iniciar) return iniciar(decodeURIComponent(d.iniciar));
+    if (d.vuelta) return vuelta();
+    if (d.paro) return marcaParo(d.paro);
+    if (d.pe) { var tt = tareaActual(); if (tt) { var dd = datosMed(tt), nv = (dd.personas === '' ? 0 : dd.personas) + parseInt(d.pe, 10); dd.personas = Math.max(0, Math.min(30, nv)) || ''; guardaMed(); pinta(); } return; }
+    if (d.tn) { var t2 = tareaActual(); if (t2) { var d2 = datosMed(t2); d2.turno = d2.turno === d.tn ? '' : d.tn; guardaMed(); pinta(); } return; }
+    if (d.parar) return parar();
+    if (d.cancelar) return cancelar();
+    if (d.teclear) { if (!exigeDatos()) return; var v = prompt('Tiempo en segundos (por ejemplo 6.45):'); if (v == null) return; v = parseFloat(String(v).replace(',', '.')); if (!isFinite(v) || v <= 0) { alert('Escribe un número mayor que cero.'); return; } return guardaMuestra(decodeURIComponent(d.teclear), v); }
+    if (d.foto) { camOp = decodeURIComponent(d.foto); return document.getElementById('cam').click(); }
+    if (d.chip) { hoja = { tipo: 'chip', id: d.chip, s: parseFloat(d.cs), inc: d.ci || '' }; return pinta(); }
+  });
+  window.addEventListener('online', function () { enviarCola(); });
+  setInterval(function () { if (ses && !corr) { enviarCola().then(function () { if (!cola.length && !V.tarea) refrescar(true); }); } }, 30000);
+  /* ---------- arranque ---------- */
+  if (ses) { pinta(); refrescar().then(enviarCola); }
+  else cargaUsuarios();
+  pinta();
+})();
+</script>
+</body>
+</html>
