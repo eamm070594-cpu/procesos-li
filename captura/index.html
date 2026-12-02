@@ -114,6 +114,82 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
 .nd small.dn{color:var(--mut);font-weight:700}
 .rd tr.cur td:first-child::before{content:'● ';animation:parp2 1s ease-in-out infinite}
 @keyframes parp2{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ===== rediseno para tableta (2-dic-2026): lo importante primero, botones grandes ===== */
+.dm3{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--okbg);border:1px solid var(--ok);border-radius:16px;padding:10px 16px;font-size:16px}
+body{font-size:17px;max-width:1180px;margin:0 auto;padding-bottom:110px}
+header{padding-top:max(12px,env(safe-area-inset-top))}
+header h1{font-size:22px}
+.b{min-height:56px;font-size:17px;border-radius:14px}
+.b.sm{min-height:46px;font-size:15px;padding:8px 14px}
+.chip{font-size:14px;padding:5px 12px}
+.tabs2{display:flex;gap:10px;margin:14px 0 6px}
+.tabs2 button{flex:1;min-height:60px;border:2px solid var(--line);background:var(--card);border-radius:16px;font:inherit;font-size:19px;font-weight:800;color:var(--ink);cursor:pointer}
+.tabs2 button span{display:inline-block;min-width:26px;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--btn);font-size:16px}
+.tabs2 button.on{background:var(--acc);border-color:var(--acc);color:#fff}.tabs2 button.on span{background:#ffffff33;color:#fff}
+.fecha{color:var(--mut);font-size:15px;margin:8px 2px 12px}.fecha::first-letter{text-transform:uppercase}
+.lista{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.lista{grid-template-columns:1fr 1fr}}
+.tar2{position:relative;display:grid;grid-template-columns:84px 1fr 76px;grid-template-areas:"f i r" "b b b";gap:6px 14px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;min-height:150px}
+.tar2.sig{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.tar2.sig::before{content:'👉 Empieza aquí';position:absolute;top:-13px;left:18px;background:var(--acc);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:3px 12px}
+.tar2.ok{border-color:var(--ok);background:var(--okbg)}
+.tfoto{grid-area:f;width:84px;height:84px;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}.tfoto img{max-width:100%;max-height:100%;object-fit:contain}
+.tinfo{grid-area:i;min-width:0}.tcod{font-size:21px;font-weight:800;line-height:1.2}.tcen{font-size:16px;font-weight:700;color:var(--acc);margin-top:2px}.tres2{font-size:14px;color:var(--mut);margin-top:6px}
+.tar2 .ring{grid-area:r}
+.tbtn{grid-area:b;text-align:center;background:var(--acc);color:#fff;font-size:20px;font-weight:800;border-radius:14px;padding:14px;margin-top:8px}.tar2.ok .tbtn{background:var(--ok)}
+.ring{color:var(--ink);flex:0 0 auto}
+.vacio{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:40px 20px;text-align:center;font-size:19px;color:var(--mut);margin-top:14px}.vacio .vi{font-size:48px;margin-bottom:8px}
+.nota2{background:var(--acc2);border-radius:14px;padding:12px 16px;font-size:15px;margin:16px 0}
+/* tarea: dos columnas en tableta horizontal */
+.dosc2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.dosc2{grid-template-columns:350px 1fr;align-items:start}.izq{position:sticky;top:72px}}
+.izq{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.cab2{display:flex;gap:14px;align-items:center}.cab2 img{width:96px;height:96px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:16px;flex:0 0 auto;cursor:zoom-in}.cab2 h2{font-size:22px;line-height:1.2}
+.progt{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.progt b{display:block;font-size:19px}.progt span{font-size:14px;color:var(--mut)}
+.dm2{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}.dm2.falta{border-color:var(--er);background:var(--erbg)}
+.dm2 .dq{font-size:15px;font-weight:800;margin:10px 0 6px}.dm2 .dq:first-child{margin-top:0}
+.dm2 .g{display:flex;align-items:center;gap:10px}.dm2 .g b{min-width:56px;text-align:center;font-size:30px}
+.dm2 .g button{width:64px;height:64px;border-radius:16px;border:2px solid var(--line);background:var(--btn);font:inherit;font-size:30px;font-weight:800;color:var(--ink);cursor:pointer}.dm2 .g button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dm2 select{margin-top:2px;padding:14px;font-size:16px}
+.der{margin-top:6px}
+.est{margin:18px 0 8px;font-size:14px}
+.op2{display:grid;grid-template-columns:72px 1fr 72px;grid-template-areas:"f i r" "a a a" "d d d";gap:10px 14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin:10px 0}
+.op2.sig{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.op2.ok{border-color:var(--ok);background:var(--okbg)}
+.op2.run{border-color:var(--er)}
+.of{grid-area:f}.of img,.nof{width:72px;height:72px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;display:block;cursor:zoom-in}.nof{cursor:default;border-style:dashed}
+.oi{grid-area:i;min-width:0}.on2{font-size:19px;font-weight:800;line-height:1.25}.oprom{font-size:14px;color:var(--mut);margin-top:4px}.oprom b{color:var(--ink)}
+.op2 .ring{grid-area:r}
+.oacc{grid-area:a;display:flex;gap:10px}
+.oacc .big{flex:1;min-height:64px;font-size:21px}
+.oacc .ic{min-width:76px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;line-height:1.05;padding:6px}.oacc .ic small{font-size:12px;font-weight:700}
+.oacc>.b:not(.ic):not(.big){flex:1;min-height:64px}
+.mist{grid-area:d;border-top:1px dashed var(--line);padding-top:8px}.mist summary{cursor:pointer;font-weight:800;color:var(--acc);font-size:15px;padding:6px 0;min-height:40px;display:flex;align-items:center}
+.mu{font-size:16px;padding:10px 14px;min-height:44px}
+/* ruta y ayuda en hoja grande */
+.sh.full{align-items:center;padding:12px}.sh.full>.sc{background:var(--bg);width:100%;max-width:900px;max-height:94vh;overflow:auto;border-radius:20px;padding:16px;display:block}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:20px;position:sticky;top:-16px;background:var(--bg);padding:6px 0;z-index:2}
+.ay{display:grid;gap:14px}.ay>div{position:relative;padding-left:52px;min-height:44px}.ay i{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+.ay b{display:block;font-size:18px}.ay span{color:var(--mut);font-size:16px}
+.ay .ay2{padding-left:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+/* teclado numerico */
+.tec{max-width:420px!important}
+.tecv{font-size:56px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px}.tecv small{font-size:22px;color:var(--mut)}
+.teck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.teck .b{min-height:68px;font-size:28px}
+/* cronometro */
+.pc{gap:10px}
+.pc .pt{font-size:16px;opacity:.85}.pc .o{font-size:26px}
+.pc .pts{display:flex;gap:8px;margin:2px 0}.pc .pts i{width:20px;height:20px;border-radius:50%;border:2px solid #ffffff66}.pc .pts i.on{background:#2F8F5B;border-color:#2F8F5B}.pc .pts i.ya{border-color:#fff;box-shadow:0 0 0 3px #ffffff44}
+.pc .n2{font-size:21px;font-weight:800}
+.pc .big{font-size:128px;line-height:1}
+.pc .lps{display:flex;flex-direction:column;gap:6px;min-height:40px}
+.lp{width:min(440px,92vw);font-size:18px}
+.pc .b.vta{width:min(560px,94vw);min-height:130px;font-size:34px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pc .b.vta small{font-size:14px;font-weight:600;opacity:.9}
+.pcf{display:flex;gap:12px;align-items:center;margin-top:6px}
+.pc .b.stop{font-size:22px;padding:16px 30px;min-width:240px;border-radius:18px}.pc .b.stop.okb{background:#2F8F5B;border-color:#2F8F5B}
+@media(max-height:620px){.pc .big{font-size:84px}.pc .b.vta{min-height:96px;font-size:28px}}
 </style>
 </head>
 <body>
@@ -256,18 +332,23 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
   }
   function fechaBonita(iso) { var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function img(nombre) { return nombre && AY[nombre] ? AY[nombre] : ''; }
-  function tarjeta(t) {
-    var ob = obligatorias(t), hc = hechas(t), pct = ob.length ? Math.round(hc / ob.length * 100) : 100, ok = completa(t);
+  function anillo(hecho, total, tam) {
+    var c = 2 * Math.PI * 26, p = total ? Math.min(1, hecho / total) : 1;
+    return '<svg class="ring" viewBox="0 0 64 64" width="' + tam + '" height="' + tam + '" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="' + (p >= 1 ? 'var(--ok)' : 'var(--acc)') + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (c * p) + ' ' + c + '" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="' + (p >= 1 ? 24 : 19) + '" font-weight="800" fill="' + (p >= 1 ? 'var(--ok)' : 'currentColor') + '">' + (p >= 1 ? '✓' : hecho + '/' + total) + '</text></svg>';
+  }
+  function tarjeta(t, destacada) {
+    var ob = obligatorias(t), hc = hechas(t), ok = completa(t);
     var falt = ob.reduce(function (s, o) { return s + Math.max(0, MIN - total(t, o)); }, 0);
-    return '<button class="card tar ' + (ok ? 'ok' : '') + '" data-abrir="' + esc(t.id) + '"><div class="m"><div class="fl">' + (t.foto ? '<img src="' + img(t.foto) + '" alt="">' : '') + '<div><b>' + esc(t.cod) + '</b> · ' + esc(t.nombre) + '<div class="sub">' + esc(t.centro || t.trabajo) + (V.tab !== 'hoy' ? ' · ' + esc(fechaBonita(t.dia)) : '') + '</div></div></div>' + (ok ? '<span class="chip">Completo</span>' : '<span class="chip w">' + hc + ' de ' + ob.length + ' operaciones</span>') + '</div><div class="bar"><i style="width:' + pct + '%"></i></div>' + (ok ? '' : '<div class="sub" style="margin-top:6px">Faltan ' + falt + ' muestras</div>') + '</button>';
+    var empezo = ob.some(function (o) { return total(t, o) > 0; });
+    return '<button class="tar2 ' + (ok ? 'ok ' : '') + (destacada ? 'sig' : '') + '" data-abrir="' + esc(t.id) + '"><div class="tfoto">' + (t.foto ? '<img src="' + img(t.foto) + '" alt="">' : '') + '</div><div class="tinfo"><div class="tcod">' + esc(t.cod) + ' · ' + esc(t.nombre) + '</div><div class="tcen">' + esc(t.centro || t.trabajo) + (V.tab !== 'hoy' ? ' · ' + esc(fechaBonita(t.dia)) : '') + '</div><div class="tres2">' + (ok ? 'Todas las operaciones medidas' : hc + ' de ' + ob.length + ' operaciones · faltan ' + falt + ' tiempos') + '</div></div>' + anillo(hc, ob.length, 76) + '<div class="tbtn">' + (ok ? 'Revisar' : empezo ? 'Continuar' : 'Empezar') + ' ›</div></button>';
   }
   function pantLista() {
     var L = listas(), n = { hoy: L.hoy.length, atr: L.atr.length, prox: L.prox.length }, lst = V.tab === 'hoy' ? L.hoy : V.tab === 'atr' ? L.atr : L.prox;
-    var h = '<div class="tabs"><button data-tab="hoy" class="' + (V.tab === 'hoy' ? 'on' : '') + '">Hoy (' + n.hoy + ')</button><button data-tab="atr" class="' + (V.tab === 'atr' ? 'on' : '') + '">Atrasadas (' + n.atr + ')</button><button data-tab="prox" class="' + (V.tab === 'prox' ? 'on' : '') + '">Próximos (' + n.prox + ')</button></div>';
-    if (D && D.hoy) h += '<div class="sub" style="margin:6px 0">' + esc(fechaBonita(D.hoy)) + (D.publicado ? ' · plan publicado ' + esc(String(D.publicado).replace('T', ' ').slice(0, 16)) : '') + '</div>';
-    if (!lst.length) h += '<div class="card">' + (V.tab === 'hoy' ? 'No tienes centros asignados para hoy. Si esperabas uno, avisa a Ingeniería.' : V.tab === 'atr' ? 'No tienes nada atrasado.' : 'No hay más asignaciones publicadas.') + '</div>';
-    else h += lst.map(tarjeta).join('');
-    if (V.tab === 'hoy' && n.hoy) h += '<div class="aviso">Antes de medir, confirma con tu supervisor que el modelo corre hoy. Si no corre, avisa a Ingeniería y pasa al siguiente.</div>';
+    var h = '<div class="tabs2">' + [['hoy', 'Hoy'], ['atr', 'Atrasadas'], ['prox', 'Próximos']].map(function (x) { return '<button data-tab="' + x[0] + '" class="' + (V.tab === x[0] ? 'on' : '') + '">' + x[1] + ' <span>' + n[x[0]] + '</span></button>'; }).join('') + '</div>';
+    if (D && D.hoy) h += '<div class="fecha">' + esc(fechaBonita(D.hoy)) + '</div>';
+    if (!lst.length) h += '<div class="vacio"><div class="vi">' + (V.tab === 'atr' ? '👍' : '📋') + '</div>' + (V.tab === 'hoy' ? 'Hoy no tienes centros asignados.<br>Si esperabas uno, avisa a Ingeniería.' : V.tab === 'atr' ? 'No tienes nada atrasado.' : 'No hay más asignaciones publicadas.') + '</div>';
+    else { var prim = lst.filter(function (x) { return !completa(x); })[0]; h += '<div class="lista">' + lst.map(function (x) { return tarjeta(x, V.tab === 'hoy' && x === prim); }).join('') + '</div>'; }
+    if (V.tab === 'hoy' && n.hoy) h += '<div class="nota2">Antes de medir, confirma con tu supervisor que el modelo corre hoy. Si no corre, avisa a Ingeniería y pasa al siguiente.</div>';
     return h;
   }
   /* ---- diagrama de flujo de la ruta del modelo, con el avance de cada centro ---- */
@@ -293,12 +374,13 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
     return h + '</div>';
   }
   /* ---- datos de la medicion (simple: personas en el centro, turno, OP) ---- */
-  function datosMed(t) { var d = med[t.id] || (med[t.id] = { op: (t.ordenes && t.ordenes.length === 1) ? t.ordenes[0].op : '', personas: '', turno: '' }); if (d.personas === undefined) d.personas = ''; return d; }
+  function datosMed(t) { var u = med._ult || {}; var d = med[t.id] || (med[t.id] = { op: (t.ordenes && t.ordenes.length === 1) ? t.ordenes[0].op : '', personas: u.personas || '', turno: u.turno || '' }); if (d.personas === undefined) d.personas = ''; return d; }
   function datosHtml(t) {
-    var d = datosMed(t), ords = t.ordenes || [];
-    return '<div class="card dm" id="dm"><div class="g"><span class="l">Personas en el centro</span><button data-pe="-1">−</button><b>' + (d.personas === '' ? '—' : d.personas) + '</b><button data-pe="1">+</button></div>' +
-      '<div class="g"><span class="l">Turno</span>' + ['1', '2', '3'].map(function (x) { return '<button data-tn="' + x + '" class="' + (d.turno === x ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' +
-      (ords.length ? '<select id="d-op" title="Orden de producción"><option value="">OP (opcional)</option>' + ords.map(function (o) { return '<option value="' + esc(o.op) + '"' + (d.op === o.op ? ' selected' : '') + '>OP ' + esc(o.op) + ' · ' + Math.round(o.pend) + ' pend.</option>'; }).join('') + '</select>' : '') + '</div>';
+    var d = datosMed(t), ords = t.ordenes || [], falta = !(d.personas > 0), completo = d.personas > 0 && !!d.turno;
+    if (completo && !V.edd) return '<div class="dm3" id="dm"><span>✓ <b>' + d.personas + (d.personas === 1 ? ' persona' : ' personas') + '</b> en el centro · turno <b>' + d.turno + '</b></span><button class="b sm" data-edd="1">Cambiar</button></div>';
+    return '<div class="dm2 ' + (falta ? 'falta' : '') + '" id="dm"><div class="dq">¿Cuántas personas trabajan en este centro?</div><div class="g"><button data-pe="-1" aria-label="Menos">−</button><b>' + (d.personas === '' ? '—' : d.personas) + '</b><button data-pe="1" aria-label="Más">+</button></div>' +
+      '<div class="dq">¿Qué turno es?</div><div class="g">' + ['1', '2', '3'].map(function (x) { return '<button data-tn="' + x + '" class="' + (d.turno === x ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' +
+      (ords.length ? '<div class="dq">Orden de producción (opcional)</div><select id="d-op"><option value="">— ninguna —</option>' + ords.map(function (o) { return '<option value="' + esc(o.op) + '"' + (d.op === o.op ? ' selected' : '') + '>OP ' + esc(o.op) + ' · ' + Math.round(o.pend) + ' pend.</option>'; }).join('') + '</select>' : '') + (completo ? '<button class="b sm blk" style="margin-top:10px" data-edd="0">Listo</button>' : '') + '</div>';
   }
   function datosOk(t) { return datosMed(t).personas > 0; }
   /* ---- ruta Dynamics: todos los centros del flujo con tiempo y costo ---- */
@@ -322,44 +404,56 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
     var vac = Math.max(0, MIN - total(t, o)); for (var i = 0; i < Math.min(vac, 10); i++) s += '<span class="mu vacio">·</span>';
     return s;
   }
-  function opHtml(t, o) {
-    var tot = total(t, o), ok = tot >= MIN, run = corr && corr.kk === k(t, o), q = encodeURIComponent(k(t, o)), v = valsOp(t, o), st = stats(v);
-    var tag = o.opc ? '<span class="chip w">Opcional</span>' : ok ? '<span class="chip">Completa</span>' : '<span class="chip w">' + tot + ' de ' + MIN + '</span>';
-    return '<div class="op ' + (ok ? 'ok ' : '') + (run ? 'run' : '') + '"><div class="ot"><div style="display:flex;min-width:0">' + (o.foto ? '<img class="ph" src="' + img(o.foto) + '" data-zoom="' + esc(img(o.foto)) + '" alt="">' : '') + '<div><div class="on">' + esc(o.nombre) + '</div>' + (o.nota ? '<div class="nota">' + esc(o.nota) + '</div>' : '') + '</div></div>' + tag + '</div>' +
-      (st ? '<div class="est4"><span>n <b>' + st.n + '</b></span><span>promedio <b>' + f2(st.m) + ' s</b></span><span>σ <b>' + f2(st.sd) + '</b></span><span>mín–máx <b>' + f1(st.min) + '–' + f1(st.max) + '</b></span><span>' + sem(st) + '</span></div>' + grafica(v, st) : '') +
-      '<div class="ch">' + chips(t, o) + '</div><div class="acc"><button class="b pri" data-iniciar="' + q + '">⏱ Cronometrar</button><button class="b" data-teclear="' + q + '">123 Teclear</button><button class="b" data-foto="' + q + '">📷 Foto</button></div></div>';
+  function opHtml(t, o, esSig) {
+    var kk = k(t, o), tot = total(t, o), ok = tot >= MIN && !o.opc, run = corr && corr.kk === kk, q = encodeURIComponent(kk), v = valsOp(t, o), st = stats(v);
+    var detalle = (st ? '<div class="est4"><span>n <b>' + st.n + '</b></span><span>promedio <b>' + f2(st.m) + ' s</b></span><span>mín–máx <b>' + f1(st.min) + '–' + f1(st.max) + '</b></span><span>' + sem(st) + '</span></div>' + grafica(v, st) : '') + '<div class="ch">' + chips(t, o) + '</div><div class="sub">Toca un tiempo para quitarlo o marcarlo como paro.</div>';
+    return '<div class="op2 ' + (ok ? 'ok ' : '') + (esSig ? 'sig ' : '') + (run ? 'run' : '') + '"><div class="of">' + (o.foto ? '<img src="' + img(o.foto) + '" data-zoom="' + esc(img(o.foto)) + '" alt="">' : '<div class="nof"></div>') + '</div><div class="oi"><div class="on2">' + esc(o.nombre) + (o.opc ? ' <span class="chip w">Opcional</span>' : '') + '</div>' + (o.nota ? '<div class="nota">' + esc(o.nota) + '</div>' : '') +
+      '<div class="oprom">' + (st ? 'Tu promedio: <b>' + f2(st.m) + ' s</b> · última: <b>' + f2(v[v.length - 1]) + ' s</b>' : (tot > 0 ? 'Ya tiene ' + tot + (tot === 1 ? ' tiempo anterior' : ' tiempos anteriores') : 'Todavía sin tiempos')) + '</div></div>' + anillo(Math.min(tot, MIN), MIN, 72) +
+      '<div class="oacc">' + (ok ? '<button class="b" data-iniciar="' + q + '">⏱ Medir otra vez</button>' : '<button class="b pri big" data-iniciar="' + q + '">⏱ Cronometrar</button>') + '<button class="b ic" data-teclear="' + q + '" aria-label="Escribir el tiempo">⌨<small>Escribir</small></button><button class="b ic" data-foto="' + q + '" aria-label="Tomar foto">📷<small>Foto</small></button></div>' +
+      (v.length || (D && D.mias && D.mias[kk]) ? '<details class="mist"><summary>Ver mis tiempos</summary>' + detalle + '</details>' : '') + '</div>';
   }
   function pantTarea() {
     var t = tareaActual();
     if (!t) { V.tarea = null; return pantLista(); }
-    var h = '<div class="dosc"><div><div class="cab">' + (t.foto ? '<img src="' + img(t.foto) + '" data-zoom="' + esc(img(t.foto)) + '" alt="Foto del mueble">' : '') + '<div style="min-width:0"><h2>' + esc(t.cod) + ' · ' + esc(t.nombre) + '</h2><div class="sub">' + esc(t.centro || t.trabajo) + ' · ' + esc(fechaBonita(t.dia)) + '</div></div></div>' + flujoHtml(t) + '</div><div>' + rutaDynHtml(t) + '</div></div>' + datosHtml(t) +
-      '<div class="aviso">Cronometra el ciclo completo de cada operación, en segundos, en lote normal y con el operador habitual. Mínimo ' + MIN + ' muestras por operación. Con piezas continuas usa <b>VUELTA</b>: el reloj sigue corriendo y cada vuelta guarda una pieza. Si hubo un paro, falta de material o retrabajo, márcalo como incidencia y repite. Toma una foto de la pieza o del puesto.</div>', ult = null;
-    t.ops.forEach(function (o) { if (o.estacion !== ult) { ult = o.estacion; h += '<div class="est">' + esc(o.estacion || 'Operaciones') + '</div>'; } h += opHtml(t, o); });
-    return h;
+    var ob = obligatorias(t), hc = hechas(t);
+    var izq = '<div class="izq"><div class="cab2">' + (t.foto ? '<img src="' + img(t.foto) + '" data-zoom="' + esc(img(t.foto)) + '" alt="Foto del mueble">' : '') + '<div style="min-width:0"><h2>' + esc(t.cod) + ' · ' + esc(t.nombre) + '</h2><div class="sub">' + esc(t.centro || t.trabajo) + ' · ' + esc(fechaBonita(t.dia)) + '</div></div></div>' +
+      '<div class="progt">' + anillo(hc, ob.length, 84) + '<div><b>' + hc + ' de ' + ob.length + ' operaciones</b><span>' + (ob.length && hc >= ob.length ? '¡Terminaste este centro!' : 'Mide cada una ' + MIN + ' veces') + '</span></div></div>' + datosHtml(t) +
+      '<button class="b blk" data-ruta="1">🗺 Ver la ruta del mueble</button></div>';
+    var pend = [], listas2 = [];
+    t.ops.forEach(function (o) { (total(t, o) >= MIN && !o.opc ? listas2 : pend).push(o); });
+    var sig = pend.filter(function (o) { return !o.opc; })[0], ult = null, der = '<div class="der">';
+    pend.forEach(function (o) { if (o.estacion !== ult) { ult = o.estacion; der += '<div class="est">' + esc(o.estacion || 'Operaciones') + '</div>'; } der += opHtml(t, o, o === sig); });
+    if (listas2.length) der += '<div class="est">Ya terminadas (' + listas2.length + ')</div>' + listas2.map(function (o) { return opHtml(t, o, false); }).join('');
+    return '<div class="dosc2">' + izq + der + '</div></div>';
   }
   function pantCrono() {
     var r = buscaOp(corr.kk); if (!r) return '';
-    var v = valsOp(r.t, r.o), st = stats(v), laps = corr.laps, n0 = Math.max(0, laps.length - 5);
-    var filas = laps.slice(-5).map(function (l, i) {
+    var tot = total(r.t, r.o), v = valsOp(r.t, r.o), st = stats(v), laps = corr.laps, listo = tot >= MIN, pts = '';
+    for (var i = 0; i < MIN; i++) pts += '<i class="' + (i < tot ? 'on' : i === tot ? 'ya' : '') + '"></i>';
+    var filas = laps.slice(-3).map(function (l, i) {
       var dif = st && st.n >= 3 && st.m > 0 ? (l.s - st.m) / st.m : 0, raro = Math.abs(dif) > 0.30 && !l.inc;
-      return '<div class="lp ' + (l.inc ? 'inc' : '') + '"><span>#' + (n0 + i + 1) + '</span><b>' + f2(l.s) + ' s</b><span>' + (l.inc ? 'paro' : raro ? '<button class="b sm" data-paro="' + esc(l.cid) + '">Marcar paro</button>' : (st && st.n >= 3 ? (dif >= 0 ? '+' : '−') + Math.abs(Math.round(dif * 100)) + ' %' : '')) + '</span></div>';
+      return '<div class="lp ' + (l.inc ? 'inc' : '') + '"><b>' + f2(l.s) + ' s</b><span>' + (l.inc ? 'paro: no cuenta' : raro ? '<button class="b sm" data-paro="' + esc(l.cid) + '">Hubo un paro</button>' : (st && st.n >= 3 ? (dif >= 0 ? '+' : '−') + Math.abs(Math.round(dif * 100)) + ' % del promedio' : 'guardado ✓')) + '</span></div>';
     }).join('');
-    return '<div class="pc"><div class="n"><span class="punto"></span>Midiendo · ' + esc(r.t.cod) + ' · ' + esc(r.t.centro || r.t.trabajo) + '</div><div class="o">' + esc(r.o.nombre) + '</div><div class="n">Muestra ' + (total(r.t, r.o) + 1) + ' de ' + MIN + (r.o.estacion ? ' · ' + esc(r.o.estacion) : '') + '</div><div class="big" id="cr">0.00</div><div class="tot">Total corriendo <span id="crt">0.0</span> s · ' + laps.length + ' vueltas' + (st ? ' · promedio ' + f2(st.m) + ' s' : '') + '</div>' + filas +
-      '<button class="b vta" data-vuelta="1">⟳ VUELTA · guardar esta pieza</button><div class="sub" style="color:#fff;opacity:.7">El reloj sigue corriendo para la siguiente pieza.</div>' +
-      '<button class="b stop" data-parar="1" style="font-size:18px;padding:14px 26px;min-width:240px">' + (laps.length ? '■ Terminar (no guarda el ciclo en curso)' : '■ Detener y guardar') + '</button><button class="b sm" data-cancelar="1">Cancelar</button></div>';
+    return '<div class="pc"><div class="pt"><span class="punto"></span>' + esc(r.t.cod) + ' · ' + esc(r.t.centro || r.t.trabajo) + '</div><div class="o">' + esc(r.o.nombre) + '</div><div class="pts">' + pts + '</div><div class="n2">' + (listo ? '¡Operación completa! ' + tot + ' tiempos' : 'Pieza ' + (tot + 1) + ' de ' + MIN) + '</div>' +
+      '<div class="big" id="cr">0.00</div><div class="tot">segundos de la pieza en curso' + (st ? ' · promedio ' + f2(st.m) + ' s' : '') + '</div><div class="lps">' + filas + '</div>' +
+      '<button class="b vta" data-vuelta="1">⟳ SIGUIENTE PIEZA<small>Toca al terminar cada pieza: se guarda y el reloj sigue</small></button>' +
+      '<div class="pcf"><button class="b stop ' + (listo ? 'okb' : '') + '" data-parar="1">' + (laps.length ? (listo ? '✓ Listo, terminar' : '■ Terminar') : '■ Detener y guardar') + '</button><button class="b sm" data-cancelar="1">Cancelar</button></div></div>';
   }
   var MOTIVOS = ['Paro / interrupción', 'Falta de material', 'Retrabajo', 'Cambio de operador'];
   function pantHoja() {
     if (!hoja) return '';
-    if (hoja.tipo === 'atipica') return '<div class="sh"><div><p><b>Esta muestra (' + f2(hoja.s) + ' s) se aleja ' + Math.round(Math.abs(hoja.dif) * 100) + ' % del promedio (' + f2(hoja.prom) + ' s).</b><br>¿Qué pasó?</p><button class="b" data-sh="guardar" data-m="">Fue normal, guardarla</button>' + MOTIVOS.map(function (m) { return '<button class="b" data-sh="guardar" data-m="' + esc(m) + '">' + esc(m) + ' (no cuenta)</button>'; }).join('') + '<button class="b sm" data-sh="cerrar">No guardarla</button></div></div>';
-    if (hoja.tipo === 'chip') return '<div class="sh"><div><p><b>Muestra de ' + f2(hoja.s) + ' s</b>' + (hoja.inc ? ' · marcada: ' + esc(hoja.inc) : '') + '</p>' + (hoja.inc ? '<button class="b" data-sh="contar">Volver a contarla</button>' : MOTIVOS.map(function (m) { return '<button class="b" data-sh="marcar" data-m="' + esc(m) + '">Marcar: ' + esc(m) + '</button>'; }).join('')) + '<button class="b" data-sh="quitar" style="color:var(--er)">Quitar muestra</button><button class="b sm" data-sh="cerrar">Cancelar</button></div></div>';
+    if (hoja.tipo === 'atipica') return '<div class="sh"><div><p><b>Este tiempo (' + f2(hoja.s) + ' s) se aleja ' + Math.round(Math.abs(hoja.dif) * 100) + ' % del promedio (' + f2(hoja.prom) + ' s).</b><br>¿Qué pasó?</p><button class="b" data-sh="guardar" data-m="">Fue normal, guardarlo</button>' + MOTIVOS.map(function (m) { return '<button class="b" data-sh="guardar" data-m="' + esc(m) + '">' + esc(m) + ' (no cuenta)</button>'; }).join('') + '<button class="b sm" data-sh="cerrar">No guardarlo</button></div></div>';
+    if (hoja.tipo === 'chip') return '<div class="sh"><div><p><b>Tiempo de ' + f2(hoja.s) + ' s</b>' + (hoja.inc ? ' · marcado: ' + esc(hoja.inc) : '') + '</p>' + (hoja.inc ? '<button class="b" data-sh="contar">Volver a contarlo</button>' : MOTIVOS.map(function (m) { return '<button class="b" data-sh="marcar" data-m="' + esc(m) + '">Marcar: ' + esc(m) + '</button>'; }).join('')) + '<button class="b" data-sh="quitar" style="color:var(--er)">Quitar este tiempo</button><button class="b sm" data-sh="cerrar">Cancelar</button></div></div>';
+    if (hoja.tipo === 'ruta') { var tr = tareaActual(); return '<div class="sh full"><div class="sc"><div class="shh"><b>Ruta del mueble</b><button class="b sm" data-sh="cerrar">Cerrar</button></div>' + (tr ? flujoHtml(tr) + rutaDynHtml(tr) : '') + '</div></div>'; }
+    if (hoja.tipo === 'ayuda') return '<div class="sh full"><div class="sc"><div class="shh"><b>¿Cómo se usa?</b><button class="b sm" data-sh="cerrar">Cerrar</button></div><div class="ay"><div><i>1</i><b>Elige tu centro</b><span>En «Hoy» toca el mueble y el centro que te toca.</span></div><div><i>2</i><b>Indica cuántas personas trabajan y el turno</b><span>Solo la primera vez: después se queda guardado.</span></div><div><i>3</i><b>Toca ⏱ Cronometrar</b><span>El reloj arranca. Al terminar cada pieza toca <b>SIGUIENTE PIEZA</b>: se guarda y sigue contando.</span></div><div><i>4</i><b>Repite hasta completar ' + MIN + ' piezas</b><span>El círculo se pone verde con ✓ cuando la operación está completa.</span></div><div class="ay2"><b>¿Hubo un paro, falta de material o retrabajo?</b><span>Toca «Hubo un paro»: ese tiempo no cuenta. Después sigue midiendo.</span></div><div class="ay2"><b>¿Se te olvidó cronometrar?</b><span>Toca ⌨ Escribir y teclea el tiempo en segundos.</span></div><div class="ay2"><b>¿Se fue el internet?</b><span>Sigue midiendo. Todo se guarda en la tableta y se manda solo cuando regrese.</span></div></div></div></div>';
+    if (hoja.tipo === 'teclado') { var teclas = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'b']; return '<div class="sh"><div class="tec"><p><b>Escribe el tiempo en segundos</b></p><div class="tecv">' + esc(hoja.val || '0') + ' <small>s</small></div><div class="teck">' + teclas.map(function (x) { return '<button class="b" data-tk="' + x + '">' + (x === 'b' ? '⌫' : x) + '</button>'; }).join('') + '</div><button class="b pri blk" data-tk="ok">Guardar tiempo</button><button class="b sm" data-sh="cerrar">Cancelar</button></div></div>'; }
     return '';
   }
   function pinta() {
     var ae = document.activeElement, aid = ae && ae.id && APP.contains(ae) ? ae.id : null, pos = null; try { pos = aid ? ae.selectionStart : null; } catch (e) {}
     if (!ses) { APP.innerHTML = '<header><h1>Toma de tiempos en piso</h1></header>' + pantLogin(); return; }
     var estado = cola.length ? '<span class="chip w">' + cola.length + ' por enviar</span>' : sinRed ? '<span class="chip e">Sin conexión</span>' : '<span class="chip">Todo enviado</span>';
-    var cab = '<header><h1>' + (V.tarea ? '<button class="b sm" data-volver="1">← Volver</button> ' : '') + 'Hola, ' + esc(ses.u) + '</h1>' + estado + '<button class="b sm" data-salir="1">Salir</button></header>';
+    var cab = '<header><h1>' + (V.tarea ? '<button class="b sm" data-volver="1">← Volver</button> ' : '') + 'Hola, ' + esc(String(ses.u || '').split(' ')[0]) + '</h1>' + estado + '<button class="b sm" data-ayuda="1">¿Cómo se usa?</button><button class="b sm" data-salir="1">Salir</button></header>';
     var av = sinRed ? '<div class="aviso w">No hay conexión a internet. Sigue midiendo: lo capturado se guarda en este aparato y se envía solo al volver la conexión.</div>' : '';
     APP.innerHTML = cab + av + (V.tarea ? pantTarea() : pantLista()) + (V.tarea ? '<div class="nav"><button class="b pri" data-volver="1">Listo, volver a mis centros</button></div>' : '') + (corr ? pantCrono() : '') + pantHoja() + (zoom ? '<div class="zoom" data-zoomx="1"><img src="' + esc(zoom) + '" alt=""></div>' : '');
     if (aid) { var e2 = document.getElementById(aid); if (e2) { e2.focus(); try { if (pos != null) e2.setSelectionRange(pos, pos); } catch (x) {} } }
@@ -385,7 +479,7 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
   }
   function vuelta() {
     if (!corr) return; var now = performance.now(), s = (now - corr.tLap) / 1000; if (s < 0.3) return;
-    corr.tLap = now; var cid = uid(); corr.laps.push({ cid: cid, s: s, inc: '' }); enviaMuestra(corr.kk, s, '', cid);
+    corr.tLap = now; try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {} var cid = uid(); corr.laps.push({ cid: cid, s: s, inc: '' }); enviaMuestra(corr.kk, s, '', cid);
   }
   function marcaParo(cid) {
     var lap = corr && corr.laps.filter(function (l) { return l.cid === cid; })[0], q = cola.filter(function (x) { return x.datos.cid === cid; })[0], motivo = 'Paro / interrupción';
@@ -411,7 +505,7 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
     reducir(f, function (d) { agrega({ tipo: 'foto', kk: camOp, datos: { cid: uid(), datos: d, modeloId: r.t.modeloId, opId: r.o.id, modelo: r.t.cod, centro: r.t.centro || r.t.trabajo } }); toast('Foto guardada'); });
   });
   /* ---------- eventos ---------- */
-  function guardaMed() { guarda(KM, med); }
+  function guardaMed() { var tt = tareaActual(); if (tt && med[tt.id]) med._ult = { personas: med[tt.id].personas, turno: med[tt.id].turno }; guarda(KM, med); }
   document.addEventListener('input', function (ev) {
     var t = tareaActual(), e = ev.target; if (!t) return; var d = datosMed(t);
     if (e.id === 'd-op') d.op = e.value; else return;
@@ -437,8 +531,19 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
       }
       return pinta();
     }
+    if (d.edd) { V.edd = d.edd === '1'; return pinta(); }
+    if (d.ruta) { hoja = { tipo: 'ruta' }; return pinta(); }
+    if (d.ayuda) { hoja = { tipo: 'ayuda' }; return pinta(); }
+    if (d.tk) {
+      if (!hoja || hoja.tipo !== 'teclado') return; var q = d.tk;
+      if (q === 'b') hoja.val = hoja.val.slice(0, -1);
+      else if (q === 'ok') { var vv = parseFloat(String(hoja.val).replace(',', '.')); if (!isFinite(vv) || vv <= 0) { toast('Escribe un tiempo mayor que cero'); return; } var kk2 = hoja.kk; hoja = null; pinta(); return guardaMuestra(kk2, vv); }
+      else if (q === '.') { if (hoja.val.indexOf('.') < 0) hoja.val = (hoja.val || '0') + '.'; }
+      else if (hoja.val.length < 6) hoja.val += q;
+      return pinta();
+    }
     if (d.tab) { V.tab = d.tab; return pinta(); }
-    if (d.abrir) { V.tarea = d.abrir; window.scrollTo(0, 0); return pinta(); }
+    if (d.abrir) { V.edd = false; V.tarea = d.abrir; window.scrollTo(0, 0); return pinta(); }
     if (d.volver) { cancelar(true); V.tarea = null; refrescar(); window.scrollTo(0, 0); return; }
     if (d.salir) { if (cola.length && !confirm('Hay ' + cola.length + ' muestras sin enviar en este aparato. Si sales ahora se quedan guardadas, pero solo se envían cuando vuelvas a entrar con tu nombre. ¿Salir?')) return; return salir(); }
     if (d.iniciar) return iniciar(decodeURIComponent(d.iniciar));
@@ -448,7 +553,7 @@ details.dyn summary{font-weight:800;font-size:14px;cursor:pointer;color:var(--ac
     if (d.tn) { var t2 = tareaActual(); if (t2) { var d2 = datosMed(t2); d2.turno = d2.turno === d.tn ? '' : d.tn; guardaMed(); pinta(); } return; }
     if (d.parar) return parar();
     if (d.cancelar) return cancelar();
-    if (d.teclear) { if (!exigeDatos()) return; var v = prompt('Tiempo en segundos (por ejemplo 6.45):'); if (v == null) return; v = parseFloat(String(v).replace(',', '.')); if (!isFinite(v) || v <= 0) { alert('Escribe un número mayor que cero.'); return; } return guardaMuestra(decodeURIComponent(d.teclear), v); }
+    if (d.teclear) { if (!exigeDatos()) return; hoja = { tipo: 'teclado', kk: decodeURIComponent(d.teclear), val: '' }; return pinta(); }
     if (d.foto) { camOp = decodeURIComponent(d.foto); return document.getElementById('cam').click(); }
     if (d.chip) { hoja = { tipo: 'chip', id: d.chip, s: parseFloat(d.cs), inc: d.ci || '' }; return pinta(); }
   });
