@@ -145,6 +145,10 @@ header h1{font-size:22px}
 .dosc2{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:860px){.dosc2{grid-template-columns:350px 1fr;align-items:start}.izq{position:sticky;top:72px}}
 .izq{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.avs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.avh{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:6px}.avh b{display:block;font-size:26px;line-height:1}.avh span{font-size:13px;color:var(--mut)}.avh small{font-size:12px;color:var(--mut);white-space:nowrap}
+.avr{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;margin-top:4px}.avr.cur{background:var(--erbg)}.avr.ok{background:var(--okbg)}
+.avn{min-width:0}.avn span{display:block;font-size:14px;font-weight:700}.avn em{font-style:normal;color:var(--er);font-size:12px}.avn small{display:block;font-size:12px;color:var(--mut)}
+.avp{display:flex;align-items:center;gap:6px}.avp .pg{flex:1;display:block;height:8px;border-radius:6px;background:var(--line);overflow:hidden}.avp .pg u{display:block;height:100%;background:var(--acc);text-decoration:none}.avp b{font-size:13px;min-width:38px;text-align:right}.avr.ok .pg u{background:var(--ok)}.avr.cur .pg u{background:var(--er)}
 .cab2{display:flex;gap:14px;align-items:center}.cab2 img{width:96px;height:96px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:16px;flex:0 0 auto;cursor:zoom-in}.cab2 h2{font-size:22px;line-height:1.2}
 .progt{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.progt b{display:block;font-size:19px}.progt span{font-size:14px;color:var(--mut)}
 .dm2{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}.dm2.falta{border-color:var(--er);background:var(--erbg)}
@@ -373,6 +377,18 @@ header h1{font-size:22px}
     });
     return h + '</div>';
   }
+  /* ---- avance del SKU en todos los centros (se ve al abrir la tarea) ---- */
+  function avanceSkuHtml(t) {
+    if (!t.flujo || !t.flujo.length) return '';
+    var tot = 0, hecho = 0, nOk = 0;
+    t.flujo.forEach(function (f) { f.av = avanceNodo(t, f); tot += f.av.tot; hecho += f.av.hecho; if (f.av.tot > 0 && f.av.p >= 1) nOk++; });
+    var pg = tot ? Math.round(hecho / tot * 100) : 0;
+    return '<div class="avs"><div class="avh"><div><b>' + pg + ' %</b><span>avance del ' + esc(t.cod) + ' en todos los centros</span></div><small>' + nOk + ' de ' + t.flujo.length + ' centros listos</small></div><div class="bar"><i style="width:' + pg + '%"></i></div>' +
+      t.flujo.map(function (f) {
+        var pc = Math.round(f.av.p * 100), listo = f.av.tot > 0 && pc >= 100;
+        return '<div class="avr ' + (f.cur ? 'cur' : listo ? 'ok' : '') + '"><div class="avn"><span>' + (listo ? '✓ ' : '') + esc(f.n) + (f.cur ? ' <em>● tú</em>' : '') + '</span><small>' + (f.dueno && !f.cur ? esc(f.dueno) : (!f.dueno ? 'sin responsable' : '')) + '</small></div><div class="avp"><i class="pg"><u style="width:' + pc + '%"></u></i><b>' + (f.av.tot ? pc + ' %' : '—') + '</b></div></div>';
+      }).join('') + '</div>';
+  }
   /* ---- datos de la medicion (simple: personas en el centro, turno, OP) ---- */
   function datosMed(t) { var u = med._ult || {}; var d = med[t.id] || (med[t.id] = { op: (t.ordenes && t.ordenes.length === 1) ? t.ordenes[0].op : '', personas: u.personas || '', turno: u.turno || '' }); if (d.personas === undefined) d.personas = ''; return d; }
   function datosHtml(t) {
@@ -417,7 +433,7 @@ header h1{font-size:22px}
     if (!t) { V.tarea = null; return pantLista(); }
     var ob = obligatorias(t), hc = hechas(t);
     var izq = '<div class="izq"><div class="cab2">' + (t.foto ? '<img src="' + img(t.foto) + '" data-zoom="' + esc(img(t.foto)) + '" alt="Foto del mueble">' : '') + '<div style="min-width:0"><h2>' + esc(t.cod) + ' · ' + esc(t.nombre) + '</h2><div class="sub">' + esc(t.centro || t.trabajo) + ' · ' + esc(fechaBonita(t.dia)) + '</div></div></div>' +
-      '<div class="progt">' + anillo(hc, ob.length, 84) + '<div><b>' + hc + ' de ' + ob.length + ' operaciones</b><span>' + (ob.length && hc >= ob.length ? '¡Terminaste este centro!' : 'Mide cada una ' + MIN + ' veces') + '</span></div></div>' + datosHtml(t) +
+      '<div class="progt">' + anillo(hc, ob.length, 84) + '<div><b>' + hc + ' de ' + ob.length + ' operaciones</b><span>' + (ob.length && hc >= ob.length ? '¡Terminaste este centro!' : 'Mide cada una ' + MIN + ' veces') + '</span></div></div>' + avanceSkuHtml(t) + datosHtml(t) +
       '<button class="b blk" data-ruta="1">🗺 Ver la ruta del mueble</button></div>';
     var pend = [], listas2 = [];
     t.ops.forEach(function (o) { (total(t, o) >= MIN && !o.opc ? listas2 : pend).push(o); });
